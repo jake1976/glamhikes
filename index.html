@@ -28,9 +28,8 @@ a{color:#8E5A45}a:hover{color:#2A2320}
 </style>
 
 <style>
-.video-todo{display:none !important}
 @media (max-width:820px){
-  .hero-video{object-position:50% 50% !important}
+  .hero-bg{object-position:86% 40% !important}
   h2.serif{font-size:34px !important}
   section{padding-top:64px !important;padding-bottom:64px !important}
 }
@@ -42,10 +41,7 @@ a{color:#8E5A45}a:hover{color:#2A2320}
 
 <!-- HERO -->
 <header style="background: #2A2320; color: #F4EDE2; position: relative; overflow: hidden">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
-    <source src="img/hero-720.mp4" type="video/mp4" media="(max-width: 820px)">
-    <source src="img/hero-1080.mp4" type="video/mp4">
-  </video>
+  <img src="img/pam-lake.jpg" alt="" aria-hidden="true" class="hero-bg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
   <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(42,35,32,0.88) 0%, rgba(42,35,32,0.62) 55%, rgba(42,35,32,0.45) 100%)"></div>
   <div class="wrap" style="position: relative">
     <nav style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0">
@@ -88,10 +84,15 @@ a{color:#8E5A45}a:hover{color:#2A2320}
 <!-- ERVAAR HET -->
 <section id="ervaar" style="background: #FFFFFF; padding: 96px 0">
   <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-    <div style="flex: 999 1 560px; min-width: 0">
-      <div data-picture-slot class="video-todo" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: #3A302B; color: #D8C9B8; display: flex; align-items: center; justify-content: center; font-size: 14px">Voorbeeldvideo uit de app (20–30 sec)</div>
+    <div style="flex: 1 1 300px; min-width: 0">
+      <div style="display: flex; justify-content: center">
+        <video class="route-video" autoplay muted loop playsinline controls preload="metadata" poster="img/hero-poster.jpg" style="display: block; width: 100%; max-width: 380px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; background: #3A302B; box-shadow: 0 24px 48px rgba(42,35,32,0.25)" aria-label="Pam wandelt over een bergpad tussen stenen muurtjes in de Hohe Tauern">
+          <source src="img/hero-720.mp4" type="video/mp4" media="(max-width: 820px)">
+          <source src="img/hero-1080.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
-    <div style="flex: 1 1 340px; min-width: 0">
+    <div style="flex: 999 1 420px; min-width: 0">
       <div class="serif" style="font-style: italic; font-size: 22px; color: #B67C65">Dit ontdek je onderweg</div>
       <h2 class="serif" style="margin: 4px 0 18px; font-size: 40px; line-height: 1.1; font-weight: 500; color: #2A2320">Loop even mee en ontdek wat er achter het uitzicht schuilgaat</h2>
       <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px">
@@ -289,7 +290,7 @@ a{color:#8E5A45}a:hover{color:#2A2320}
 </div>
 
 <script>
-(function(){var v=document.querySelector('.hero-video');if(!v)return;
+(function(){var v=document.querySelector('.route-video');if(!v)return;
 var m=window.matchMedia('(prefers-reduced-motion: reduce)');
 function apply(){if(m.matches){v.pause();v.removeAttribute('autoplay');}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 apply();if(m.addEventListener)m.addEventListener('change',apply);})();
